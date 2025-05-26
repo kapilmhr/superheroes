@@ -1,0 +1,13 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "SuperHero API",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "author": "Hireup",
+  "license": "ISC",
+  "dependencies": {
+    "json-server": ">=0.16.0"
+  }
+}
