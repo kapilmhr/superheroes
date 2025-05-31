@@ -1,10 +1,15 @@
+
 # Table of Contents
 - [SuperheroApp iOS](#superheroapp-ios)
     - [What has been Implemented](#what-has-been-implemented)
     - [Architecture Overview](#architecture-overview)
+    - [File Structure](#file-structure)
     - [Screenshots](#screenshots)
     - [Additional Improvements](#additional-improvements-and-enhancements-suggestions)
 - [iOS take home assessment](#ios-take-home-assessment)
+	- [Instructions](#instructions)
+	- [Requirements](#requirements)
+	- [API Setup](#api-set-up)
 
 
 # SuperheroApp iOS
@@ -60,7 +65,30 @@ graph LR
     
 
 ----------
-
+## File Structure
+```
+SuperHeroApp/
+├── Data/
+│   ├── ApiService/
+│   │   └── SuperHeroApiService.swift
+│   └── SuperHeroRepository/
+│       └── SuperHeroRepository.swift
+├── Domain/
+│   └── UseCases/
+│       └── SuperHeroUsecase.swift
+├── Model/
+│   ├── SuperHero.swift
+│   └── ViewState.swift
+├── ViewModel/
+│   └── HeroListViewModel.swift
+├── View/
+│   ├── DetailView/
+│   │   ├── HeroDetailView.swift
+│   │   └── HeroDetailInfoView.swift
+│   ├── HeroListView.swift
+│   ├── ErrorView.swift
+│   └── NoResultsView.swift
+```
 ## Screenshots
 
 <div>
