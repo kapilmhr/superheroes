@@ -90,7 +90,7 @@ struct HeroRowView: View {
                 .foregroundColor(Color.gray.opacity(0.3))
                 .edgesIgnoringSafeArea(.horizontal)
         }
-        .listRowInsets(EdgeInsets()) // Removes default insets
+        .listRowInsets(EdgeInsets())
     }
 }
 
