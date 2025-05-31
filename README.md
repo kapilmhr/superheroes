@@ -1,6 +1,10 @@
 # Table of Contents
-- [SuperheroApp iOS](#SuperheroApp)
-- [iOS take home assessment](#iostakehomeassessment)
+- [SuperheroApp iOS](#superheroapp-ios)
+    - [What has been Implemented](#what-has-been-implemented)
+    - [Architecture Overview](#architecture-overview)
+    - [Screenshots](#screenshots)
+    - [Additional Improvements](#additional-improvements-and-enhancements-suggestions)
+- [iOS take home assessment](#ios-take-home-assessment)
 
 
 # SuperheroApp iOS
@@ -60,17 +64,17 @@ graph LR
 ## Screenshots
 
 <div>
-<a href="screenshots/Home.png"><image width="200" src="Home.png"></a>
-<a href="screenshots/SearchResult.png"><image width="200" src="SearchResult.png"></a>
-<a href="screenshots/Noresults.png"><image width="200" src="Noresults.png"></a>
-<a href="screenshots/DetailView.png"><image width="200" src="DetailView.png"></a>
+<a href="screenshots/Home.png"><image width="200" src="screenshots/Home.png"></a>
+<a href="screenshots/SearchResult.png"><image width="200" src="screenshots/SearchResult.png"></a>
+<a href="screenshots/Noresults.png"><image width="200" src="screenshots/Noresults.png"></a>
+<a href="screenshots/DetailView.png"><image width="200" src="screenshots/DetailView.png"></a>
 
 </div>
 
-#### Extras (HeroDetailInfoView.swift)
+### Extras (HeroDetailInfoView.swift)
 <div>
-<a href="screenshots/BonusDetail1.png"><image width="200" src="BonusDetail1.png"></a>
-<a href="screenshots/BonusDetail2.png"><image width="200" src="BonusDetail2.png"></a>
+<a href="screenshots/BonusDetail1.png"><image width="200" src="screenshots/BonusDetail1.png"></a>
+<a href="screenshots/BonusDetail2.png"><image width="200" src="screenshots/BonusDetail2.png"></a>
 
 </div>
 
@@ -100,11 +104,13 @@ graph LR
     
 -   **UI Testing:** Add SwiftUI snapshot tests and UI tests to validate screen rendering under different states (loading, error, no results).
     
--   **Modularization:** Split app into modules (`Core`, `Domain`, `UI`) for better maintainability and parallel development.
+-   **Modularization:** Split app into modules (`Core`, `components`) for better maintainability and parallel development.
     
 -   **Continuous Integration:** Integrate with CI tools (GitHub Actions, Bitrise) to automate builds and tests.
     
 -   **Localization:** Prepare app for multi-language support.
+
+-   **Code Style & Linting:** Integrate **SwiftLint** to enforce consistent coding conventions, catch anti-patterns, and maintain high code quality across the team.
 
 -----
 
