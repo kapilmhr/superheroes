@@ -16,9 +16,9 @@
 
 ## What has been Implemented
 
--   Implemented a **Superhero** app using **SwiftUI**, **async/await concurrency**, and **MVVM + Clean Architecture** principles.
+-   Developed a **Superhero** app using **SwiftUI**, **Swift Concurrency**, and **MVVM + Clean Architecture** principles for separation of concerns and improved testability.
     
--   Fetched and displayed a list of superheroes from a backend API using a layered approach:
+-   Fetched and displayed a list of superheroes from a backend API (Local Server) using a layered approach:
     
     -   `APIService` handles network calls using `URLSession` and throws detailed custom errors (`APIError`).
         
@@ -27,18 +27,19 @@
     -   `SuperHeroUseCase` contains business logic for querying superheroes.
         
     -   `HeroListViewModel` manages UI state, fetching, and searching asynchronously using `@MainActor` isolation.
+> UseCase and Repository implementations are thin and somewhat overlapping, maintaining this separation ensures scalability. As the app evolves, for e.g. introducing local caching, validation or business rules, the UseCase layer becomes the ideal place for coordinating such logic without polluting the repository or view model.
         
 -   Search functionality implemented with debounced input handling using Combine's `@Published` and operators like `.debounce`, `.removeDuplicates`, `.filter`, and async cancellation with `Task`.
     
--   Comprehensive UI state management using a `ViewState` enum to represent states like `.idle`, `.loading`, `.loaded`, `.searchLoaded`, `.noResults`, `.error(String)`.
+-   Robust UI state handling implemented via a strongly-typed `ViewState` encapsulating all distinct UI rendering phases such as `.idle`, `.loading`, `.loaded`, `.searchLoaded`, `.noResults`, and `.error(String)` for deterministic and declarative state-driven UI updates.
     
 -   SwiftUI views designed to display a list of heroes and detailed hero information, with separate composable views and preview support.
     
--   Error handling and empty states are well accounted for in the UI.
+-   Comprehensive error and empty state handling integrated into the UI layer, ensuring graceful user feedback during API failures or no data.
     
--   Dependency injection used throughout for ease of testing and modularity.
+-   Mock Models and Protocol-based Dependency Injection to facilitate testing and preview rendering.
     
--   Unit tests created for ViewModel to validate async fetching, searching, error handling, and state transitions using a mock use case.
+-   ViewModel unit-tested with a mock `SuperHeroUseCase` to validate asynchronous data fetching, debounced search behavior, failure recovery, and `ViewState` transitions under various scenarios.
     
 
 ## Architecture Overview
@@ -62,7 +63,6 @@ graph LR
 -   **ViewModel** — ObservableObject exposing published properties for UI binding, uses async/await to call UseCase.
     
 -   **View** — SwiftUI views observing ViewModel’s state to update UI reactively.
-    
 
 ----------
 ## File Structure
@@ -99,7 +99,7 @@ SuperHeroApp/
 
 </div>
 
-### Extras (HeroDetailInfoView.swift)
+### Extra Screens (HeroDetailInfoView.swift)
 <div>
 <a href="screenshots/BonusDetail1.png"><image width="200" src="screenshots/BonusDetail1.png"></a>
 <a href="screenshots/BonusDetail2.png"><image width="200" src="screenshots/BonusDetail2.png"></a>
@@ -110,7 +110,7 @@ SuperHeroApp/
 
 -   **Distinct Responsibilities:** Consider merging UseCase and Repository if the business logic is minimal, or alternatively, expand UseCase for advanced domain logic to keep separation clear.
     
--   **Offline Caching:** Add local caching mechanism (e.g., Core Data or Realm) to support offline viewing and reduce network calls.
+-   **Offline Caching:** Add local caching mechanism (e.g., Core Data or SwiftData) to support offline viewing and reduce network calls.
     
 -   **Error Reporting:** Implement more detailed user-friendly error messages and retry mechanisms in UI.
     
@@ -122,23 +122,21 @@ SuperHeroApp/
         
     -   Add smooth animations for list updates and detail view transitions.
         
--   **Pagination:** Support paginated loading for the hero list to improve performance.
+-   **Pagination:** Implement paginated loading for the hero list using offset-based or cursor-based strategies to enhance performance and scalability on large datasets.
     
--   **Combine & Async Integration:** Refactor Combine search pipeline fully to Swift Concurrency’s `AsyncStream` for more idiomatic async code.
+-   **Dependency Injection:** Introduce a DI framework (e.g. **Swinject**) or a lightweight service locator to enable better separation of concerns, testability, and configuration in scalable codebases.
     
--   **Dependency Injection:** Use a DI framework or a service locator pattern for easier swapping of dependencies in large-scale apps.
+-   **Accessibility:** Improve accessibility features by supporting VoiceOver, dynamic type scaling, and WCAG-compliant color contrast to ensure inclusive UX.
     
--   **Accessibility:** Improve VoiceOver support, dynamic type, and contrast for better accessibility compliance.
+-   **UI Testing:** Add SwiftUI snapshot tests and XCUITests to validate UI rendering, user flows, and edge states (e.g., error, empty, loading) across devices and OS versions.
     
--   **UI Testing:** Add SwiftUI snapshot tests and UI tests to validate screen rendering under different states (loading, error, no results).
+-   **Modularization:** Modularize the app into logical layers (`Core`, `Domain`, `Features`, `UIComponents`) to improve separation of concerns, compile times, and team collaboration.
     
--   **Modularization:** Split app into modules (`Core`, `components`) for better maintainability and parallel development.
+-   **Continuous Integration:** Automate testing and builds with CI pipelines using **GitHub Actions**, **Bitrise** or **Anyother service** to enforce quality gates and speed up development feedback loops.
     
--   **Continuous Integration:** Integrate with CI tools (GitHub Actions, Bitrise) to automate builds and tests.
-    
--   **Localization:** Prepare app for multi-language support.
+-   **Localization:** Prepare the app for localization by externalizing strings, date/time formats, and using `NSLocalizedString` or `SwiftGen` for safer multilingual support.(This is optional)
 
--   **Code Style & Linting:** Integrate **SwiftLint** to enforce consistent coding conventions, catch anti-patterns, and maintain high code quality across the team.
+-   **Code Style & Linting:** Integrate **SwiftLint** for static code analysis to maintain coding standards, prevent anti-patterns, and ensure a consistent style across the codebase.
 
 -----
 
